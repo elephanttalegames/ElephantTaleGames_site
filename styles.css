@@ -299,7 +299,7 @@ a {
 }
 
 .hero-copy-block {
-  max-width: min(100%, 920px);
+  max-width: 650px;
 }
 
 .arcade-tag {
@@ -317,19 +317,10 @@ a {
 }
 
 .hero-stage h1 {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
-  font-size: clamp(2rem, 6.2vw, 5.25rem);
+  font-size: clamp(3.2rem, 6.8vw, 5.5rem);
   font-weight: 800;
   color: var(--white);
   margin-bottom: 1.25rem;
-}
-
-.hero-line {
-  display: inline-block;
-  white-space: nowrap;
 }
 
 .text-pop {

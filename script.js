@@ -219,25 +219,6 @@ function bindGameCardTilt() {
   });
 }
 
-function fitHeroHeadlines() {
-  const h1 = document.getElementById('heroHeadline');
-  const l1 = document.getElementById('heroLine1');
-  const l2 = document.getElementById('heroLine2');
-  if (!h1 || !l1 || !l2) return;
-
-  h1.style.fontSize = '';
-  const avail = h1.parentElement?.clientWidth || window.innerWidth - 32;
-  const needed = Math.max(l1.scrollWidth, l2.scrollWidth);
-  if (avail > 0 && needed > avail) {
-    const basePx = parseFloat(getComputedStyle(h1).fontSize);
-    const fittedPx = Math.max(16, Math.floor((basePx * (avail - 2)) / needed));
-    h1.style.fontSize = `${fittedPx}px`;
-  }
-}
-
-window.addEventListener('resize', fitHeroHeadlines, { passive: true });
-document.fonts?.ready.then(() => requestAnimationFrame(fitHeroHeadlines));
-
 function renderSiteContent(data) {
   if (!data || typeof data !== 'object') return;
 
@@ -265,7 +246,6 @@ function renderSiteContent(data) {
       heroSection.style.setProperty('--hero-tint', String(tintFrac));
       heroSection.classList.toggle('hero-tint-uniform', data.hero.tintMode === 'uniform');
     }
-    requestAnimationFrame(fitHeroHeadlines);
   }
 
   // Ticker (two identical groups for seamless 50% infinite loop at any viewport width)
