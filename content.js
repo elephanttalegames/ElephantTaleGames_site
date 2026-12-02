@@ -70,7 +70,7 @@ window.ELEPHANTTALE_DEFAULT_CONTENT = {
       {
         "platform": "google-play",
         "label": "Google Play",
-        "url": "https://play.google.com/store/apps/details?id=com.ElephantTale.CrownWill",
+        "url": "https://play.google.com/store/apps/dev?id=5392379397708902688&hl=en_IN",
         "colorClass": "soc-gold"
       },
       {
