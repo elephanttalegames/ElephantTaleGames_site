@@ -98,6 +98,13 @@ const SOCIAL_SVG_PATHS = {
 };
 
 const VALID_THEMES = new Set(['gold', 'mint', 'magenta', 'cyan', 'coral']);
+const PAGE_CACHE_STAMP = Date.now();
+
+function withCacheBust(url) {
+  if (!url || /^(?:https?:|data:|blob:|mailto:)/i.test(url)) return url;
+  const sep = url.includes('?') ? '&' : '?';
+  return `${url}${sep}v=${PAGE_CACHE_STAMP}`;
+}
 
 function createSvgIcon(platform) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -117,15 +124,16 @@ function buildGameCard(game, idx) {
   const article = document.createElement('article');
   article.className = `spotlight-card theme-${theme}${idx % 2 === 1 ? ' spotlight-reverse' : ''}`;
 
+  const artSrc = withCacheBust(game.image || 'assets/crown-will-art.jpg');
   const artBtn = document.createElement('button');
   artBtn.type = 'button';
   artBtn.className = 'artwork-trigger';
-  artBtn.dataset.img = game.image || 'assets/crown-will-art.jpg';
+  artBtn.dataset.img = artSrc;
   artBtn.dataset.title = game.title || 'Game Artwork';
   artBtn.setAttribute('aria-label', `Expand ${game.title || 'Game'} artwork`);
 
   const img = document.createElement('img');
-  img.src = game.image || 'assets/crown-will-art.jpg';
+  img.src = artSrc;
   img.alt = `${game.title || 'Game'} key artwork`;
 
   const zoomHint = document.createElement('span');
@@ -211,6 +219,25 @@ function bindGameCardTilt() {
   });
 }
 
+function fitHeroHeadlines() {
+  const h1 = document.getElementById('heroHeadline');
+  const l1 = document.getElementById('heroLine1');
+  const l2 = document.getElementById('heroLine2');
+  if (!h1 || !l1 || !l2) return;
+
+  h1.style.fontSize = '';
+  const avail = h1.parentElement?.clientWidth || window.innerWidth - 32;
+  const needed = Math.max(l1.scrollWidth, l2.scrollWidth);
+  if (avail > 0 && needed > avail) {
+    const basePx = parseFloat(getComputedStyle(h1).fontSize);
+    const fittedPx = Math.max(16, Math.floor((basePx * (avail - 2)) / needed));
+    h1.style.fontSize = `${fittedPx}px`;
+  }
+}
+
+window.addEventListener('resize', fitHeroHeadlines, { passive: true });
+document.fonts?.ready.then(() => requestAnimationFrame(fitHeroHeadlines));
+
 function renderSiteContent(data) {
   if (!data || typeof data !== 'object') return;
 
@@ -231,13 +258,14 @@ function renderSiteContent(data) {
     setText('heroSecondaryCta', data.hero.secondaryCtaText);
     if (heroSection) {
       if (data.hero.backgroundImage) {
-        heroSection.style.backgroundImage = `url('${data.hero.backgroundImage}')`;
+        heroSection.style.backgroundImage = `url('${withCacheBust(data.hero.backgroundImage)}')`;
       }
       const rawTint = Number(data.hero.tintOpacity);
       const tintFrac = Number.isFinite(rawTint) ? Math.min(100, Math.max(0, rawTint)) / 100 : 0.85;
       heroSection.style.setProperty('--hero-tint', String(tintFrac));
       heroSection.classList.toggle('hero-tint-uniform', data.hero.tintMode === 'uniform');
     }
+    requestAnimationFrame(fitHeroHeadlines);
   }
 
   // Ticker (two identical groups for seamless 50% infinite loop at any viewport width)

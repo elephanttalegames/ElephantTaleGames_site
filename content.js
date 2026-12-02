@@ -1,4 +1,4 @@
-// Generated from ElephantTale Studio Dashboard (2026-12-02T13:05:35.280Z)
+// Generated from ElephantTale Studio Dashboard (2026-12-02T13:16:12.908Z)
 window.ELEPHANTTALE_STORAGE_KEY = 'elephanttale_v3_cms_v1';
 window.ELEPHANTTALE_DB_NAME = 'elephanttale_v3_db';
 window.ELEPHANTTALE_DB_STORE = 'cms';
@@ -12,8 +12,8 @@ window.ELEPHANTTALE_DEFAULT_CONTENT = {
   },
   "hero": {
     "tag": "DREAM.CREATE.PLAY.",
-    "headlineStart": "Playful physics.",
-    "headlineHighlight": "Pocket worlds.",
+    "headlineStart": "Play More",
+    "headlineHighlight": "Dream Bigger",
     "lead": "We are a casual game studio creating bright, engaging, and playful mobile games that bring joy to every tap, swipe, and play.",
     "primaryCtaText": "Explore Games ↓",
     "secondaryCtaText": "Contact Studio",
