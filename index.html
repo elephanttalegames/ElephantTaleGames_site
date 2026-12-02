@@ -1,589 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crown Will - Elephantale Games</title>
-    <style>
-        /* --- RESET & GLOBAL STYLES --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            color: #ffffff;
-            overflow-x: hidden;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            background: #001220;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* --- BACKGROUND IMAGE LAYER --- */
-        .image-bg-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            background-image: url('BG1.png');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-
-        .image-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: radial-gradient(circle at center, rgba(116, 98, 19, 0.5) 0%, rgba(0, 18, 32, 0.7) 80%);
-        }
-
-        /* --- HEADER & NAVIGATION --- */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center; /* Vertically centers all children inside the header */
-            padding: 10px 8%;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            z-index: 10;
-            width: 100%;
-            min-height: 100px; /* Establishes a clean, consistent height for the navbar */
-        }
-
-        .logo {
-            display: flex;
-            align-items: center; /* Vertically centers the logo contents */
-            margin-right: auto;
-        }
-
-        .logo-icon {
-            height: 80px;
-            display: flex;
-            align-items: center; /* Vertically centers the image inside its block container */
-        }
-
-        .logo-icon img {
-            height: 100%;
-            width: auto;
-            object-fit: contain;
-            display: block;
-        }
-
-        .btn-contact {
-            background: #f39c12;
-            color: #000;
-            padding: 12px 24px;
-            border-radius: 6px;
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 13px;
-            letter-spacing: 0.5px;
-            transition: transform 0.2s, background 0.3s;
-            margin-left: auto;
-            white-space: nowrap;
-            
-            /* Ensures perfect textual vertical alignment inside the button */
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .btn-contact:hover {
-            background: #e67e22;
-            transform: translateY(-2px);
-        }
-
-        /* --- HERO SECTION --- */
-        .hero {
-            position: relative;
-            padding: 60px 8% 80px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 40px;
-            text-align: center;
-            z-index: 2;
-        }
-
-        .hero-phone {
-            width: 25%;
-            max-width: 280px;
-            background: #111;
-            border: 3px solid #ffffff;
-            border-radius: 30px;
-            height: 520px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-            overflow: hidden;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 10px;
-        }
-
-        .phone-left {
-            transform: rotate(-8deg);
-        }
-
-        .phone-right {
-            transform: rotate(8deg);
-        }
-
-        .phone-screen-mock {
-            flex-grow: 1;
-            border-radius: 20px;
-            background-size: cover;
-            background-position: center;
-            opacity: 0.9;
-        }
-
-        .phone-left .phone-screen-mock {
-            background-image: url('Left.png');
-        }
-
-        .phone-right .phone-screen-mock {
-            background-image: url('Right.png');
-        }
-
-        .hero-center {
-            width: 45%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .game-logo-container {
-            margin-bottom: 25px;
-            width: 100%;
-            max-width: 380px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .game-logo-container img {
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-            filter: drop-shadow(0px 10px 15px rgba(0, 0, 0, 0.5));
-        }
-
-        .hero-description {
-            font-size: 26px;
-            line-height: 1.4;
-            color: #e0e6ed;
-            margin-bottom: 35px;
-            font-weight: 700;
-            text-shadow: 0px 2px 2px rgba(0, 0, 0, 1);
-        }
-
-        .google-play-badge img {
-            height: 100px;
-            transition: transform 0.2s;
-        }
-
-        .google-play-badge img:hover {
-            transform: scale(1.05);
-        }
-
-        /* --- YOUTUBE VIDEO SECTION --- */
-        .video-showcase-section {
-            background: rgba(5, 22, 34, 0.9);
-            padding: 60px 8%;
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            z-index: 2;
-            position: relative;
-        }
-
-        .section-title {
-            font-size: 26px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 30px;
-            color: #ffffff;
-        }
-
-        .section-title span {
-            color: #f39c12;
-        }
-
-        .video-wrapper {
-            max-width: 850px;
-            
-            margin: 0 auto;
-            position: relative;
-            padding-bottom: 56.25%;
-            /* Responsive 16:9 Aspect Ratio */
-            height: 0;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-            border: 2px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        /* --- CLEAN AND MINIMAL FOOTER --- */
-        footer {
-            background: rgba(1, 10, 22, 0.98);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 40px 8% 25px 8%;
-            z-index: 10;
-            position: relative;
-        }
-
-        .footer-grid {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 40px;
-            margin-bottom: 35px;
-        }
-
-        .footer-section h3 {
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 12px;
-            color: #718096;
-            font-weight: 700;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 12px;
-        }
-
-        .social-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            font-weight: bold;
-            color: #e2e8f0;
-            transition: all 0.2s ease-in-out;
-        }
-
-        .social-icon:hover {
-            background: #f39c12;
-            color: #000;
-            border-color: #f39c12;
-            transform: translateY(-2px);
-        }
-
-        .email-display {
-            font-size: 18px;
-            font-weight: 600;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: color 0.2s;
-        }
-
-        .email-display:hover {
-            color: #f39c12;
-        }
-
-        .email-icon {
-            color: #f39c12;
-            font-size: 20px;
-        }
-
-        /* Bottom Legal bar */
-        .bottom-bar {
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding-top: 20px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: #4a5568;
-        }
-
-        .bottom-links a {
-            margin-left: 20px;
-            transition: color 0.2s;
-        }
-
-        .bottom-links a:hover {
-            color: #a0aec0;
-        }
-
-        /* --- RESPONSIVE ADAPTATIONS --- */
-        @media (max-width: 1024px) {
-            header {
-                padding: 10px 5%; 
-                min-height: 90px;
-                display: flex !important;
-                flex-direction: row !important; /* Lock alignment horizontally */
-                justify-content: space-between !important;
-                align-items: center !important;
-            }
-
-            .logo {
-                margin-right: auto !important;
-            }
-
-            .btn-contact {
-                margin-left: auto !important;
-                padding: 10px 20px;
-                font-size: 12px;
-            }
-
-            .hero {
-                flex-direction: column;
-                justify-content: center;
-                padding: 40px 5%;
-                margin-top: 0px; 
-            }
-
-            .hero-phone {
-                display: none;
-            }
-
-            .hero-center {
-                width: 100%;
-            }
-
-            .hero-description {
-                font-size: 22px; /* Smoother scaling for intermediate screens */
-                line-height: 1.5;
-                margin-bottom: 25px;
-            }
-
-            .game-logo-container img {
-                width: 75%;
-            }
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 10px 4%;
-                min-height: 85px;
-            }
-
-            .logo-icon {
-                height: 65px; /* Scale down the logo slightly on tablet */
-            }
-
-            .btn-contact {
-                padding: 8px 16px;
-                font-size: 11px;
-            }
-
-            .hero-description {
-                font-size: 20px;
-                padding: 0 10px;
-            }
-
-            .game-logo-container img {
-                width: 85%;
-            }
-
-            .google-play-badge img {
-                height: 85px; /* Clean scaling for play badge */
-            }
-
-            .video-showcase-section {
-                padding: 50px 4%;
-            }
-
-            .footer-grid {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 30px;
-                margin-bottom: 25px;
-            }
-
-            .bottom-bar {
-                flex-direction: column;
-                align-items: center;
-                gap: 12px;
-                text-align: center;
-            }
-
-            .bottom-links a {
-                margin: 0 10px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            header {
-                /* Explicitly keeping layout horizontal on smallest viewports */
-                display: flex !important;
-                flex-direction: row !important;
-                justify-content: space-between !important;
-                align-items: center !important;
-                padding: 10px 4% !important;
-            }
-
-            .logo-icon {
-                height: 55px; /* Mobile safe size */
-            }
-
-            .btn-contact {
-                padding: 8px 14px;
-                font-size: 11px;
-                letter-spacing: 0.3px;
-            }
-
-            .hero {
-                padding: 30px 4% 50px 4%;
-                gap: 20px;
-            }
-
-            .game-logo-container {
-                margin-bottom: 15px;
-            }
-
-            .game-logo-container img {
-                width: 95%;
-            }
-
-            .hero-description {
-                font-size: 16px;
-                line-height: 1.4;
-                margin-bottom: 20px;
-            }
-
-            .google-play-badge img {
-                height: 75px;
-            }
-
-            .section-title {
-                font-size: 20px;
-                margin-bottom: 20px;
-            }
-
-            footer {
-                padding: 35px 4% 20px 4%;
-            }
-
-            .email-display {
-                font-size: 15px; /* Prevents overflow strings on compact screens */
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElephantTale Games — Casual Mobile Games</title>
+  <meta name="description" content="ElephantTale Games — Bold, playful casual mobile games crafted with crisp physics and vibrant worlds." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
+  <!-- Rock-Solid Header (Zero Jitter) -->
+  <header class="site-nav" id="siteNav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="ElephantTale Games">
+        <img src="assets/logo.png" alt="ElephantTale Games" class="brand-logo" />
+      </a>
 
-    <div class="image-bg-container"></div>
-    <div class="image-overlay"></div>
+      <nav class="links" aria-label="Primary">
+        <a href="#home" class="link is-active" data-section="home">Home</a>
+        <a href="#games" class="link" data-section="games">Games</a>
+        <a href="#contact" class="link" data-section="contact">Contact</a>
+      </nav>
 
-    <header>
-        <div class="logo">
-            <div class="logo-icon">
-                <img src="Logo.png" alt="Elephantale Games Logo">
-            </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+        Menu
+      </button>
+    </div>
+
+    <nav class="drawer" id="drawer" aria-label="Mobile" hidden>
+      <a href="#home" class="drawer-item">Home</a>
+      <a href="#games" class="drawer-item">Games</a>
+      <a href="#contact" class="drawer-item">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section (Static Background + Subtle Dark Tint, Zero Jitter) -->
+    <section class="hero-stage" id="home">
+      <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy-block">
+          <span class="arcade-tag" id="heroTag">ELEPHANTTALE GAMES · MOBILE STUDIO</span>
+          <h1 id="heroHeadline">
+            <span id="heroLine1">Playful physics.</span><br />
+            <span class="text-pop" id="heroLine2">Pocket worlds.</span>
+          </h1>
+          <p class="hero-lead" id="heroLead">
+            We build bright, punchy casual mobile games where every bounce, tap, and village upgrade feels alive.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#games" class="arcade-btn arcade-btn-gold" id="heroPrimaryCta">Explore Games ↓</a>
+            <a href="#contact" class="arcade-btn arcade-btn-outline" id="heroSecondaryCta">Contact Studio</a>
+          </div>
         </div>
-
-        <a href="#footer-anchor" class="btn-contact">Contact Us</a>
-    </header>
-
-    <section class="hero">
-        <div class="hero-phone phone-left">
-            <div class="phone-screen-mock"></div>
-        </div>
-
-        <div class="hero-center">
-            <div class="game-logo-container">
-                <img src="CrownWill.png" alt="Crown Will Game Logo Image">
-            </div>
-
-            <p class="hero-description">
-                Aim, shoot, and bounce your way through thrilling Plinko-style challenges as you collect taxes, build
-                powerful villages, and outsmart players from around the world.
-            </p>
-
-            <a href="https://play.google.com/store/apps/details?id=com.ElephantTale.CrownWill"
-                class="google-play-badge">
-                <img src="googleplay.png" alt="Get it on Google Play">
-            </a>
-        </div>
-
-        <div class="hero-phone phone-right">
-            <div class="phone-screen-mock"></div>
-        </div>
+      </div>
     </section>
 
-    <section class="video-showcase-section">
-        <h2 class="section-title">Official <span>Gameplay Trailer</span></h2>
-        <div class="video-wrapper">
-            <iframe src="https://www.youtube.com/embed/Nf6qdea6tuY"
-                title="Crown Will - Elephantale Games Gameplay Trailer"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen></iframe>
+    <!-- Kinetic Studio Ticker (Seamless Infinite Loop) -->
+    <div class="ticker-bar" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-group">
+          <span>CROWN WILL OUT NOW ON ANDROID</span>
+          <span class="ticker-star">★</span>
+          <span>COZY COVE IN DEVELOPMENT</span>
+          <span class="ticker-star">★</span>
+          <span>CLOUD HOPPER PROTOTYPE</span>
+          <span class="ticker-star">★</span>
+          <span>BUILT FOR EVERYDAY PLAY</span>
+          <span class="ticker-star">★</span>
+          <span>CROWN WILL OUT NOW ON ANDROID</span>
+          <span class="ticker-star">★</span>
+          <span>COZY COVE IN DEVELOPMENT</span>
+          <span class="ticker-star">★</span>
+          <span>CLOUD HOPPER PROTOTYPE</span>
+          <span class="ticker-star">★</span>
+          <span>BUILT FOR EVERYDAY PLAY</span>
+          <span class="ticker-star">★</span>
         </div>
-    </section>
+        <div class="ticker-group">
+          <span>CROWN WILL OUT NOW ON ANDROID</span>
+          <span class="ticker-star">★</span>
+          <span>COZY COVE IN DEVELOPMENT</span>
+          <span class="ticker-star">★</span>
+          <span>CLOUD HOPPER PROTOTYPE</span>
+          <span class="ticker-star">★</span>
+          <span>BUILT FOR EVERYDAY PLAY</span>
+          <span class="ticker-star">★</span>
+          <span>CROWN WILL OUT NOW ON ANDROID</span>
+          <span class="ticker-star">★</span>
+          <span>COZY COVE IN DEVELOPMENT</span>
+          <span class="ticker-star">★</span>
+          <span>CLOUD HOPPER PROTOTYPE</span>
+          <span class="ticker-star">★</span>
+          <span>BUILT FOR EVERYDAY PLAY</span>
+          <span class="ticker-star">★</span>
+        </div>
+      </div>
+    </div>
 
-    <footer id="footer-anchor">
-        <div class="footer-grid">
+    <!-- 2. Bold Color-Coded Games Showcase -->
+    <section class="games-stage" id="games">
+      <div class="container">
+        <div class="stage-header">
+          <div>
+            <span class="stage-kicker" id="gamesKicker">02 · GAME CATALOGUE</span>
+            <h2 id="gamesHeading">Three worlds in motion.</h2>
+          </div>
+          <span class="stage-count" id="gamesCount">01 — 03</span>
+        </div>
 
-            <div class="footer-section">
-                <h3>Follow Us</h3>
-                <div class="social-links">
-                    <a href="#" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="social-icon" title="Twitter"><i class="fab fa-x-twitter"></i></a>
-                    <a href="https://www.youtube.com/embed/Nf6qdea6tuY" class="social-icon" title="YouTube"><i
-                            class="fab fa-youtube"></i></a>
-                    <a href="#" class="social-icon" title="Discord"><i class="fab fa-discord"></i></a>
-                </div>
-            </div>
-
-            <div class="footer-section">
-                <h3>Contact Us</h3>
-                <a href="mailto:elephantalegames@gmail.com" class="email-display" title="Email Elephantale Games">
-                    <span class="email-icon">✉</span> elephantalegames@gmail.com
+        <div class="showcase-stack" id="gamesList">
+          <!-- 01: Crown Will (Electric Gold & Cyan Theme) -->
+          <article class="spotlight-card theme-gold">
+            <button type="button" class="artwork-trigger" data-img="assets/crown-will-art.jpg" data-title="Crown Will" aria-label="Expand Crown Will artwork">
+              <img src="assets/crown-will-art.jpg" alt="Crown Will golden Plinko board and medieval village artwork" />
+              <span class="zoom-hint">View Art ⤢</span>
+            </button>
+            <div class="spotlight-info">
+              <div class="spotlight-meta">
+                <span class="num-badge">01</span>
+                <span class="status-badge">RELEASED · ANDROID</span>
+              </div>
+              <h3>Crown Will</h3>
+              <p>
+                Aim, shoot, and bounce your way through thrilling Plinko-style challenges as you collect taxes, build powerful villages, and outsmart players from around the world.
+              </p>
+              <div class="tag-strip">
+                <span>Plinko Physics</span>
+                <span>Village Strategy</span>
+                <span>Global Rivals</span>
+              </div>
+              <div class="spotlight-actions">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.ElephantTale.CrownWill"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="arcade-btn arcade-btn-gold"
+                >
+                  Get it on Google Play ↗
                 </a>
+              </div>
             </div>
+          </article>
 
+          <!-- 02: Cozy Cove (Electric Mint & Coral Theme) -->
+          <article class="spotlight-card spotlight-reverse theme-mint">
+            <button type="button" class="artwork-trigger" data-img="assets/game-cozy-cove.jpg" data-title="Cozy Cove" aria-label="Expand Cozy Cove artwork">
+              <img src="assets/game-cozy-cove.jpg" alt="Cozy Cove seaside island cafe game artwork" />
+              <span class="zoom-hint">View Art ⤢</span>
+            </button>
+            <div class="spotlight-info">
+              <div class="spotlight-meta">
+                <span class="num-badge">02</span>
+                <span class="status-badge">IN DEVELOPMENT · COZY SIM</span>
+              </div>
+              <h3>Cozy Cove</h3>
+              <p>
+                Build a sunlit coastal boardwalk, serve starry treats to charming animal regulars, and unlock relaxing seaside nooks at your own pace.
+              </p>
+              <div class="tag-strip">
+                <span>Island Builder</span>
+                <span>No Timers</span>
+                <span>Offline Ready</span>
+              </div>
+              <div class="spotlight-actions">
+                <span class="coming-soon-pill">Coming Soon</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03: Cloud Hopper (Electric Cyan & Violet-Magenta Theme) -->
+          <article class="spotlight-card theme-magenta">
+            <button type="button" class="artwork-trigger" data-img="assets/game-cloud-hopper.jpg" data-title="Cloud Hopper" aria-label="Expand Cloud Hopper artwork">
+              <img src="assets/game-cloud-hopper.jpg" alt="Cloud Hopper pastel sky platformer artwork" />
+              <span class="zoom-hint">View Art ⤢</span>
+            </button>
+            <div class="spotlight-info">
+              <div class="spotlight-meta">
+                <span class="num-badge">03</span>
+                <span class="status-badge">PROTOTYPE · ARCADE</span>
+              </div>
+              <h3>Cloud Hopper</h3>
+              <p>
+                One-thumb rhythm leaping across glowing rainbow clouds. Time each bounce, thread golden star rings, and race twilight comets.
+              </p>
+              <div class="tag-strip">
+                <span>One-Thumb Arcade</span>
+                <span>Rhythm Arcs</span>
+                <span>60 FPS</span>
+              </div>
+              <div class="spotlight-actions">
+                <span class="coming-soon-pill">Coming Soon</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bold Compact Contact Strip (Tri-Color Arcade Accent Line) -->
+    <section class="contact-stage" id="contact">
+      <div class="spectrum-line" aria-hidden="true"></div>
+      <div class="container contact-wrap">
+        <div>
+          <span class="stage-kicker" id="contactKicker">03 · CONTACT US</span>
+          <div class="email-cluster">
+            <a href="mailto:elephanttalegames@gmail.com" class="email-hero" id="studioEmail">elephanttalegames@gmail.com</a>
+            <button type="button" class="copy-pill" id="copyBtn">Copy</button>
+            <span class="copy-toast" id="copyNote" aria-live="polite"></span>
+          </div>
         </div>
 
-        <div class="bottom-bar">
-            <div>© 2026 Elephantale Games. All rights reserved.</div>
-            <div class="bottom-links">
-                <a href="https://elephanttalegames.com/privacy-policy.html">Privacy Policy</a>
-                <a href="https://elephanttalegames.com/terms.html">Terms of Service</a>
-            </div>
-        </div>
-    </footer>
+        <ul class="social-bar" id="socialBar" aria-label="Social links">
+          <li>
+            <a href="https://play.google.com/store/apps/details?id=com.ElephantTale.CrownWill" target="_blank" rel="noopener noreferrer" class="soc-gold">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.2 2.5C3.1 2.7 3 3 3 3.4v17.2c0 .4.1.7.2.9L12.1 12 3.2 2.5ZM4.3 1.7l8.7 9.4 2.9-3L6.2 2.4C5.4 1.9 4.8 1.7 4.3 1.7Zm12.6 7-3 3.3 3 3.3 3.7-2.2c.9-.5.9-1.7 0-2.2l-3.7-2.2ZM4.3 22.3c.5 0 1.1-.2 1.9-.7l9.7-5.7-2.9-3-8.7 9.4Z"/></svg>
+              Google Play
+            </a>
+          </li>
+          <li>
+            <a href="#" class="soc-cyan">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18 18 0 0 1 4.4 1.6 14.3 14.3 0 0 0-15.2 0A18 18 0 0 1 8.8 3.5L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6 3l.8-1.3a13 13 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12.1 0l.5.4a13 13 0 0 1-2 .9l.8 1.3a20 20 0 0 0 6-3c.5-5.2-.8-9.7-2.6-13.8ZM8.5 15.4c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg>
+              Discord
+            </a>
+          </li>
+          <li>
+            <a href="#" class="soc-coral">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm-5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5Zm4.8-3.3a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1Z"/></svg>
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a href="#" class="soc-mint">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L8.3 3.9H6.5L17.8 20Z"/></svg>
+              X / Twitter
+            </a>
+          </li>
+          <li>
+            <a href="#" class="soc-magenta">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.6v3h2.7v8h3.2Z"/></svg>
+              Facebook
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
+  <footer class="studio-footer">
+    <div class="container footer-row">
+      <span id="footerStudio">© 2026 ElephantTale Games</span>
+      <div class="legal-row">
+        <a id="footerPrivacy" href="https://elephanttalegames.com/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a id="footerTerms" href="https://elephanttalegames.com/terms.html" target="_blank" rel="noopener noreferrer">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Artwork Lightbox -->
+  <div class="modal-mask" id="artModal" hidden>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="artTitle">
+      <button type="button" class="modal-x" id="artClose" aria-label="Close artwork preview">✕</button>
+      <img id="artImg" src="" alt="" />
+      <p class="lightbox-caption" id="artTitle"></p>
+    </div>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
 </body>
-
 </html>
