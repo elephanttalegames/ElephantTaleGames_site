@@ -1,5 +1,6 @@
 // Shared Default Content Schema & Storage Engine for ElephantTale Games (Variant 3)
 // Uses IndexedDB (high capacity for uploaded images) with localStorage fallback.
+
 window.ELEPHANTTALE_STORAGE_KEY = 'elephanttale_v3_cms_v1';
 window.ELEPHANTTALE_DB_NAME = 'elephanttale_v3_db';
 window.ELEPHANTTALE_DB_STORE = 'cms';
